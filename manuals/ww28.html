@@ -161,13 +161,14 @@
       <div class="table-wrap"><table>
         <tr><th>字段</th><th>说明</th></tr>
         <tr><td><span class="inline-code">no</span></td><td>设备编号（型号 + 序号）</td></tr>
-        <tr><td><span class="inline-code">model</span></td><td><span class="inline-code">"型号,固件版本"</span>，如 <span class="inline-code">"WW28C,1.0.0"</span></td></tr>
+        <tr><td><span class="inline-code">model</span><br>（仅注册包）</td><td><span class="inline-code">"型号,固件版本"</span>，如 <span class="inline-code">"WW28C,1.0.0"</span></td></tr>
         <tr><td><span class="inline-code">seq</span></td><td>上报序号，自增</td></tr>
         <tr><td><span class="inline-code">evt</span></td><td>事件码：<span class="inline-code">0</span> 周期 / <span class="inline-code">1</span> 变化 / <span class="inline-code">2</span> 手动 / <span class="inline-code">3</span> 预警 / <span class="inline-code">4</span> 报警 / <span class="inline-code">5</span> 恢复 / <span class="inline-code">6</span> 补传 / <span class="inline-code">7</span> 应答 / <span class="inline-code">8</span> 配置回执 / <span class="inline-code">9</span> 传感器故障 / <span class="inline-code">10</span> 注册</td></tr>
         <tr><td><span class="inline-code">ok</span></td><td>采集状态 <span class="inline-code">1</span> 正常 / <span class="inline-code">0</span> 异常（<span class="inline-code">evt=9</span> 传感器故障时置 0，且不带 <span class="inline-code">t</span>/<span class="inline-code">rh</span>）</td></tr>
         <tr><td><span class="inline-code">csq</span></td><td>4G 信号强度</td></tr>
         <tr><td><span class="inline-code">bat</span></td><td><span class="inline-code">"电量%,毫伏"</span>，如 <span class="inline-code">"76,3005"</span></td></tr>
         <tr><td><span class="inline-code">lis</span></td><td>本包发出后的监听秒数（整数，如 <span class="inline-code">"lis":5</span>）；<strong>缺省或 0 = 不监听</strong></td></tr>
+        <tr><td><span class="inline-code">cfg_v</span></td><td>当前生效的配置版本号（整数，如 <span class="inline-code">"cfg_v":12</span>），用于确认远程配置是否已落地</td></tr>
         <tr><td><span class="inline-code">ts</span></td><td>Unix 时间戳（秒）</td></tr>
       </table></div>
       <p><strong>WW-28C 本型数据 key</strong>：</p>
@@ -179,11 +180,11 @@
       </table></div>
       <p><strong>示例</strong>：</p>
       <div class="code"># SOS 按键 / 拉绳触发（evt=2 手动，d=1，立即上报）
-{"no":"WW28C24090001","model":"WW28C,1.0.0","seq":37,"evt":2,"ok":1,
+{"no":"WW28C24090001","seq":37,"evt":2,"ok":1,
  "d":1,"t":23.50,"rh":55.60,"bat":"76,3005","csq":18,"ts":1793970120}
 
 # 周期心跳（evt=0，SOS 已恢复正常）
-{"no":"WW28C24090001","model":"WW28C,1.0.0","seq":38,"evt":0,"ok":1,
+{"no":"WW28C24090001","seq":38,"evt":0,"ok":1,
  "d":0,"t":23.51,"rh":55.48,"bat":"76,3002","csq":19,"ts":1793970420}</div>
       <div class="note">SOS 触发后设备立即上报（evt=2 手动事件），平台收到 <span class="inline-code">d=1</span> 即触发电话、短信、微信等预警推送；恢复上报（<span class="inline-code">d=0</span>）的时机与解除方式按项目策略执行。MQTT 链路下发布/订阅主题按《AT及远程配置4G指导文件（新）》§5 配置（<span class="inline-code">AT+MQTT=user,pass,cid,发布主题,订阅主题</span>，5 段）。</div>
     </section>
